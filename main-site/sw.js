@@ -1,7 +1,7 @@
 // Bump on every deploy that changes anything this worker serves. The browser
 // compares this file byte for byte, so an unchanged version means no update
 // reaches anybody and the update bar never appears.
-const CACHE = "sgma-v20";
+const CACHE = "sgma-v21";
 
 const ASSETS = [
   "/",
@@ -71,8 +71,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetched = fetch(request).then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, clone));
+        // Error pages are never saved, or an outage would show again on the
+        // next visit. Opaque ones (fonts from another site) hide their status.
+        if (response.ok || response.type === "opaque") {
+          const clone = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, clone));
+        }
         return response;
       }).catch(() => cached);
       return cached || fetched;
