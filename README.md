@@ -21,6 +21,7 @@ An installable PWA with train alerts, lift outage tracking, real-time crowd
 levels, and 30-minute crowd forecasts, in 7 themes.
 
 → [main-site/README.md](main-site/README.md) for features and notes
+→ [docs/liquid-glass-spec.md](docs/liquid-glass-spec.md) for how the liquid glass works
 → [main-site/api/](main-site/api/) for the Vercel serverless functions that
 proxy LTA DataMall (with response caching to stay within LTA's rate limits)
 

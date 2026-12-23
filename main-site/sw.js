@@ -1,12 +1,13 @@
 // Bump on every deploy that changes anything this worker serves. The browser
 // compares this file byte for byte, so an unchanged version means no update
 // reaches anybody and the update bar never appears.
-const CACHE = "sgma-v17";
+const CACHE = "sgma-v18";
 
 const ASSETS = [
   "/",
   "/index.html",
   "/404.html",
+  "/liquid-glass.css",
   "/style.css",
   "/404.css",
   "/script.js",
@@ -14,6 +15,8 @@ const ASSETS = [
   "/js/icons.js",
   "/js/ui.js",
   "/js/update-bar.js",
+  "/js/glass.js",
+  "/js/glass-page.js",
   "/SGMA-main.png",
   "/SGMA-192.png",
   "/SGMA-512.png",

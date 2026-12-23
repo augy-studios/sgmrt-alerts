@@ -11,6 +11,15 @@ Real-time Singapore MRT situational awareness at your fingertips.
 - 🎨 **7 themes** - Classic green, Rosy, Lavender, Butter, Lilac, Sky, Frost
 - 📱 **PWA** - Installable, offline-capable
 
+## Liquid glass
+
+The header and the dialogs are liquid glass, to `docs/liquid-glass-spec.md` at
+the repo root: they bend the page behind them in Chromium, and are frosted with
+lit edges elsewhere. Cards are content, so they stay plain. `js/glass-page.js`
+and `liquid-glass.css` are copied from the spec unchanged; `js/glass.js` says
+what is glass here. Graphics Low in the theme window brings back the plain
+frosted glass.
+
 ## Notes
 
 - Crowd tabs require selecting a line first (mandatory `TrainLine` param)
